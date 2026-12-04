@@ -8,7 +8,8 @@ import {
   Languages
 } from "lucide-react";
 
-const API_URL = "http://localhost:3000/api/voice";
+// const API_URL = "http://localhost:3000/api/voice";
+const API_URL = "/api/voice";
 
 export default function App() {
   const [status, setStatus] = useState("idle"); // idle | listening | thinking | speaking
