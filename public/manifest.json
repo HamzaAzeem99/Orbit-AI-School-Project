@@ -1,0 +1,18 @@
+{
+  "name": "Orbit AI Voice Assistant",
+  "short_name": "Orbit AI",
+  "description": "Smart AI Voice Assistant for School Project",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a12",
+  "theme_color": "#070a12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/robot.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
