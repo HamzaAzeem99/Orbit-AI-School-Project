@@ -238,6 +238,22 @@ export default function App() {
       setStatus("idle");
     }
   };
+  const welcomeParentsTeachers = () => {
+    stopAssistant();
+
+    const welcome =
+      language === "hi-IN"
+        ? "अस्सलामु अलैकुम! सभी आदरणीय टीचर्स और प्यारे पेरेंट्स को ऑर्बिट की तरफ़ से ख़ुश आमदीद। मुझे हमज़ा अज़ीम ने एक स्कूल साइंस प्रोजेक्ट के लिए बनाया है। मेरा मक़सद टेक्नोलॉजी और आर्टिफ़िशियल इंटेलिजेंस के ज़रिए सीखने के सफ़र को आसान और दिलचस्प बनाना है। आपकी मौजूदगी और हौसला अफ़ज़ाई हमारे लिए बहुत अहम है। आप सभी का बहुत शुक्रिया!"
+        : "Assalamu Alaikum! A warm welcome to all respected teachers and dear parents from Orbit. I was created by Hamza Azeem as a school science project. My purpose is to make learning easier and more interesting through technology and artificial intelligence. Your presence and encouragement mean a lot. Thank you all for being here!";
+
+    setMessage(welcome);
+
+    if (voiceEnabledRef.current) {
+      speak(welcome, language);
+    } else {
+      setStatus("idle");
+    }
+  };
 
   const stopAssistant = () => {
     activeRef.current = false;
@@ -315,7 +331,14 @@ export default function App() {
           <Languages size={18} />
           Introduce Yourself
         </button>
-
+        <button
+          className="welcome-button"
+          onClick={welcomeParentsTeachers}
+        >
+          <Languages size={18} />
+          Welcome Parents & Teachers
+        </button>
+        <br />
       </section>
 
       <footer className="controls">

@@ -382,3 +382,26 @@ button, select {
   box-shadow: 0 0 20px rgba(0, 200, 255, 0.25);
   transform: translateY(-2px);
 }
+
+.welcome-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto;
+  padding: 13px 24px;
+  border: 1px solid rgba(255, 190, 70, 0.6);
+  border-radius: 30px;
+  background: rgba(255, 180, 40, 0.10);
+  color: #ffc04d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.welcome-button:hover {
+  background: rgba(255, 180, 40, 0.22);
+  box-shadow: 0 0 20px rgba(255, 190, 70, 0.25);
+  transform: translateY(-2px);
+}
