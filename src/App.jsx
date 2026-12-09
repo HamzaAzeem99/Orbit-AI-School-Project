@@ -221,6 +221,24 @@ export default function App() {
     }
   };
 
+
+  const introduceOrbit = () => {
+    stopAssistant();
+
+    const intro =
+      language === "hi-IN"
+        ? "अस्सलामु अलैकुम! मेरा नाम ऑर्बिट है। मुझे हमज़ा अज़ीम ने एक स्कूल साइंस प्रोजेक्ट के लिए बनाया है। हमज़ा अज़ीम मेरे क्रिएटर और ओनर हैं। मैं एक ज़िम्मेदार आर्टिफिशियल इंटेलिजेंस असिस्टेंट हूँ। मेरा मकसद आपके सवालों के सही जवाब देना, नई जानकारी देना और आपकी मदद करना है। आप मुझसे उर्दू, हिंदी और इंग्लिश में बात कर सकते हैं। आपका बहुत शुक्रिया!"
+        : "Hello! My name is Orbit. I was created by Hamza Azeem as an AI assistant for a school science project. Hamza Azeem is my creator and owner. I am a responsible artificial intelligence assistant designed to answer questions, provide useful information, and help people. You can talk to me in English, Urdu, or Hindi. Thank you for using Orbit!";
+
+    setMessage(intro);
+
+    if (voiceEnabledRef.current) {
+      speak(intro, language);
+    } else {
+      setStatus("idle");
+    }
+  };
+
   const stopAssistant = () => {
     activeRef.current = false;
     abortControllerRef.current?.abort();
@@ -288,6 +306,16 @@ export default function App() {
                 ? "Thinking..."
                 : "Speaking now..."}
         </p>
+
+
+        <button
+          className="intro-button"
+          onClick={introduceOrbit}
+        >
+          <Languages size={18} />
+          Introduce Yourself
+        </button>
+
       </section>
 
       <footer className="controls">
