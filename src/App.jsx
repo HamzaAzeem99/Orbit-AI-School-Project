@@ -226,10 +226,9 @@ export default function App() {
     stopAssistant();
 
     const intro =
-      language === "hi-IN"
-        ? "अस्सलामु अलैकुम! मेरा नाम ऑर्बिट है। मुझे हमज़ा अज़ीम ने एक स्कूल साइंस प्रोजेक्ट के लिए बनाया है। हमज़ा अज़ीम मेरे क्रिएटर और ओनर हैं। मैं एक ज़िम्मेदार आर्टिफिशियल इंटेलिजेंस असिस्टेंट हूँ। मेरा मकसद आपके सवालों के सही जवाब देना, नई जानकारी देना और आपकी मदद करना है। आप मुझसे उर्दू, हिंदी और इंग्लिश में बात कर सकते हैं। आपका बहुत शुक्रिया!"
-        : "Hello! My name is Orbit. I was created by Hamza Azeem as an AI assistant for a school science project. Hamza Azeem is my creator and owner. I am a responsible artificial intelligence assistant designed to answer questions, provide useful information, and help people. You can talk to me in English, Urdu, or Hindi. Thank you for using Orbit!";
-
+language === "hi-IN"
+    ? "अस्सलामु अलैकुम! मेरा नाम ऑर्बिट है। मुझे हमज़ा अज़ीम ने अपने स्कूल साइंस प्रोजेक्ट के लिए बनाया है। हमज़ा अज़ीम मेरे क्रिएटर और ओनर हैं। मैं एक मददगार और ज़िम्मेदार एआई असिस्टेंट हूँ। मेरा काम आपके सवालों के आसान और सही जवाब देना और नई बातें बताना है। आप मुझसे उर्दू, हिंदी और इंग्लिश में बात कर सकते हैं। ऑर्बिट इस्तेमाल करने का बहुत-बहुत शुक्रिया!"
+    : "Hello! My name is Orbit. I was created by Hamza Azeem as an AI assistant for a school science project. Hamza Azeem is my creator and owner. I am a responsible artificial intelligence assistant designed to answer questions, provide useful information, and help people. You can talk to me in English, Urdu, or Hindi. Thank you for using Orbit!";
     setMessage(intro);
 
     if (voiceEnabledRef.current) {
@@ -242,10 +241,9 @@ export default function App() {
     stopAssistant();
 
     const welcome =
-      language === "hi-IN"
-        ? "अस्सलामु अलैकुम! सभी आदरणीय टीचर्स और प्यारे पेरेंट्स को ऑर्बिट की तरफ़ से ख़ुश आमदीद। मुझे हमज़ा अज़ीम ने एक स्कूल साइंस प्रोजेक्ट के लिए बनाया है। मेरा मक़सद टेक्नोलॉजी और आर्टिफ़िशियल इंटेलिजेंस के ज़रिए सीखने के सफ़र को आसान और दिलचस्प बनाना है। आपकी मौजूदगी और हौसला अफ़ज़ाई हमारे लिए बहुत अहम है। आप सभी का बहुत शुक्रिया!"
-        : "Assalamu Alaikum! A warm welcome to all respected teachers and dear parents from Orbit. I was created by Hamza Azeem as a school science project. My purpose is to make learning easier and more interesting through technology and artificial intelligence. Your presence and encouragement mean a lot. Thank you all for being here!";
-
+language === "hi-IN"
+    ? "अस्सलामु अलैकुम! सभी प्यारे टीचर्स और पेरेंट्स को ऑर्बिट की तरफ़ से बहुत-बहुत ख़ुश आमदीद। मुझे हमज़ा अज़ीम ने अपने स्कूल साइंस प्रोजेक्ट के लिए बनाया है। मेरा मक़सद है कि टेक्नोलॉजी और आर्टिफ़िशियल इंटेलिजेंस की मदद से पढ़ाई को आसान और मज़ेदार बनाया जाए। आप सभी का यहाँ आना और हमारा हौसला बढ़ाना हमारे लिए बहुत ख़ुशी की बात है। आप सभी का दिल से शुक्रिया!"
+    : "Assalamu Alaikum! A warm welcome to all respected teachers and dear parents from Orbit. I was created by Hamza Azeem as a school science project. My purpose is to make learning easier and more interesting through technology and artificial intelligence. Your presence and encouragement mean a lot. Thank you all for being here!";
     setMessage(welcome);
 
     if (voiceEnabledRef.current) {

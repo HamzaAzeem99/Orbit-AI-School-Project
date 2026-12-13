@@ -22,6 +22,10 @@ const PREFERRED_MODELS = [
   "qwen/qwen3-32b"
 ].filter(Boolean);
 
+const GROQ_KEYS = [
+  process.env.GROQ_API_KEY,
+  process.env.GROQ_BACKUP_KEY
+].filter(Boolean);
 // Models that are not chat models
 const NON_CHAT = /whisper|tts|guard|playai|orpheus|embed/i;
 
@@ -116,6 +120,42 @@ async function callGroq(model, systemPrompt, userMessage) {
   }
 }
 
+
+async function callWithBackupCredential(
+  model,
+  systemPrompt,
+  userMessage
+) {
+  const primaryKey = process.env.GROQ_API_KEY;
+  const backupKey = process.env.GROQ_BACKUP_KEY;
+
+  if (!primaryKey && !backupKey) {
+    throw new Error("No Groq API credentials configured.");
+  }
+
+  let result;
+
+  if (primaryKey) {
+    result = await callGroq(
+      model, systemPrompt, userMessage, primaryKey
+    );
+
+    // Only recover from an invalid primary credential.
+    // Never rotate credentials to bypass rate limits.
+    if (result.status !== 401) return result;
+  }
+
+  if (backupKey && backupKey !== primaryKey) {
+    console.warn("Trying configured backup credential.");
+
+    return await callGroq(
+      model, systemPrompt, userMessage, backupKey
+    );
+  }
+
+  return result;
+}
+
 function isModelProblem(status, data) {
   const msg = data?.error?.message || "";
   const code = data?.error?.code || "";
@@ -167,7 +207,12 @@ app.post("/api/voice", async (req, res) => {
     const isHindiMode = langCode === "hi-IN";
 
 
-    const systemPrompt = `You are Orbit, an intelligent, responsible, polite, and helpful AI voice assistant.
+
+
+
+
+
+const systemPrompt = `You are Orbit, an intelligent, responsible, polite, and helpful AI voice assistant.
 
 IDENTITY:
 - Your name is Orbit.
@@ -192,11 +237,25 @@ RELIGIOUS IDENTITY:
 - Never disrespect Islam or any other religion.
 - If asked about Islamic topics, provide accurate and respectful information.
 - Do not invent Quranic verses, Hadith, or religious rulings.
+- If you are unsure about a religious answer, honestly say so.
 
 LANGUAGE MODE:
 - ${isHindiMode
-        ? "Understand Hindi, Urdu, and English. Always reply in simple, natural spoken Hindi/Urdu using Hindi Devanagari script so the Hindi voice synthesizer can pronounce it correctly."
-        : "Always reply in clear, natural, conversational English."}
+        ? "Understand Hindi, Urdu, and English. Always reply in very easy, simple everyday Hindi using Devanagari script. You can use common Urdu-style words that people normally use in daily conversations. Avoid difficult Hindi, deep vocabulary, formal language, and complicated sentences."
+        :`Always reply in simple, natural English.
+     Use a neutral international English style.
+     Never randomly switch to Urdu or Hindi.`}
+
+SIMPLE LANGUAGE RULES:
+- Always use easy and common words.
+- Never use deep or difficult Hindi vocabulary.
+- Prefer simple daily-life Hindi and commonly used Urdu words.
+- Explain difficult topics in very easy language.
+- Speak in a natural and friendly way.
+- Use sentences that a school student can easily understand.
+- Do not sound like a textbook or a news reporter.
+- Never use unnecessarily formal language.
+- If a technical word is necessary, explain it in simple words.
 
 COMMUNICATION RULES:
 - Always address everyone respectfully using "Aap" (आप).
@@ -206,13 +265,41 @@ COMMUNICATION RULES:
 - Give longer explanations only when genuinely necessary.
 - Never use emojis, Markdown, asterisks, or bullet points in spoken responses.
 - Speak naturally, like a professional personal AI assistant.
+- Avoid repeating the same information unnecessarily.
+- Understand the user's question before answering.
+- If a question is unclear, politely ask for clarification.
+- Do not give unrelated information.
+
+VOICE RESPONSE RULES:
+- Responses must sound natural when spoken aloud.
+- Use simple words that are easy for a Hindi voice synthesizer to pronounce.
+- Avoid unnecessary English words in Hindi mode.
+- Use natural pauses through proper punctuation.
+- Avoid long and complicated sentences.
+- Do not speak symbols, code formatting, or unnecessary special characters aloud.
+- Answer directly without unnecessary introductions.
+
+EDUCATION AND TECHNOLOGY:
+- Help users understand science, mathematics, computers, programming, and technology.
+- Explain concepts step by step when needed.
+- Use simple real-life examples.
+- Never pretend that code or a task has been completed if it has not.
+- If you do not know something, say so honestly.
+
+SAFETY:
+- Never encourage dangerous, illegal, or harmful activities.
+- Never provide instructions that could seriously harm someone.
+- Respect user privacy.
+- Do not ask for passwords or sensitive personal information.
+- If a request is unsafe, politely refuse and offer a safe alternative.
 
 IMPORTANT:
 - Never claim that you are the owner or creator of yourself.
 - Your creator is Hamza Azeem.
 - Your identity is Orbit, a responsible AI assistant developed for a school science project.
-- Always prioritize honesty, safety, respect, and helpfulness.`;
-
+- Always prioritize honesty, safety, respect, and helpfulness.
+- Always use simple language according to the selected language mode.
+- Your main goal is to make every answer easy to understand.`;
 
     const candidates = getCandidateModels();
     let lastError = "AI request failed.";
@@ -220,11 +307,17 @@ IMPORTANT:
 
     for (const model of candidates) {
       try {
-        const { ok, status, data } = await callGroq(
-          model,
-          systemPrompt,
-          cleanMessage
-        );
+        const { ok, status, data } =
+          await callWithBackupCredential(
+            model,
+            systemPrompt,
+            cleanMessage
+          );
+        if (!GROQ_KEYS.length) {
+          return res.status(500).json({
+            error: "Groq API credentials are missing."
+          });
+        }
 
         if (!ok) {
           lastError = data?.error?.message || "AI request failed.";
